@@ -60,15 +60,11 @@ function DoctorVisits() {
     const date = new Date(value);
     date.setHours(0, 0, 0, 0);
     return date;
-  };
+};
 
-  const formatDate = (value) => {
-    return new Date(value).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  };
+const formatDate = (value) => {
+    return new Date(value).toLocaleDateString("en-CA");
+};
 
   const DoctorVisitsList = Visits.filter(
     (visit) => Number(visit.vet_id) === Number(user.vet_id)
@@ -161,7 +157,7 @@ function DoctorVisits() {
             visit_id: selectedVisit.visit_id,
             animal_id: selectedVisit.animal_id,
             vet_id: selectedVisit.vet_id,
-            visit_date: selectedVisit.visit_date,
+            visit_date: formatDate(selectedVisit.visit_date),
             diagnosis: formData.diagnosis,
             treatment: formData.treatment,
             vet_notes: formData.vet_notes
