@@ -151,7 +151,8 @@ function useGetAllAnimals() {
     const query = useQuery({
         queryKey: ['allAnimals'],
         queryFn: () => GetAllAnimals(),
-        staleTime: 5 * 60 * 1000, 
+        staleTime: 0,
+        refetchInterval: 30 * 1000, 
         gcTime: 5 * 60 * 1000, 
         retry: (failureCount, error) => {
             return failureCount < 3;
@@ -164,7 +165,8 @@ function useGetAllVisiters() {
     const query = useQuery({
         queryKey: ['AllVisiters'],
         queryFn: () => GetAllVisiters(),
-        staleTime: 5 * 60 * 1000, 
+        staleTime: 0,
+        refetchInterval: 30 * 1000, 
         gcTime: 5 * 60 * 1000, 
         retry: (failureCount, error) => {
             return failureCount < 3;
@@ -177,7 +179,8 @@ function useGetAllVaccines() {
     const query = useQuery({
         queryKey: ['AllVaccines'],
         queryFn: () => GetAllVaccines(),
-        staleTime: 5 * 60 * 1000, 
+        staleTime: 0,
+        refetchInterval: 30 * 1000, 
         gcTime: 5 * 60 * 1000, 
         retry: (failureCount, error) => {
             return failureCount < 3;
@@ -255,7 +258,8 @@ function useGetAllUsers() {
     const query = useQuery({
         queryKey: ['AllUsers'],
         queryFn: () => GetAllUsers(),
-        staleTime: 5 * 60 * 1000, 
+        staleTime: 0,
+        refetchInterval: 30 * 1000, 
         gcTime: 5 * 60 * 1000, 
         retry: (failureCount, error) => {
             return failureCount < 3;
